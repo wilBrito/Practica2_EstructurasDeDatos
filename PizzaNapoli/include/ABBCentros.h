@@ -64,7 +64,8 @@ class ABBCentros
         //Insertamos ventas en los centros del arbol
         void InsertarVentaEnCentro(Venta v);
         Centro CentroDeId(int id_centro);
-
+        Centro& CentroDeIdRef(int id_centro);
+        Venta buscarVenta(NodoABBCentro *nodo, bool r, string vid,Venta &venta);
         NodoABBCentro* getRaiz();
     private:
         // Funciones auxiliares

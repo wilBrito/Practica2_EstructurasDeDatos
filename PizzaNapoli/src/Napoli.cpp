@@ -125,3 +125,26 @@ int pos=arbolCentrosDeNapoli.VentasYPizzasCentro(centro, pizz);
 cout<<"Pizza mas vendida: "<<Devolpizza(pos)<<endl;
 
 }
+void Napoli::moverVenta(int cid,string vid){
+    Venta venta;
+    venta.id_centro=-1;
+    venta.id_venta = "";
+venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+if(venta.id_venta==""){
+    cout<<"Venta no encontrada"<<endl;
+}
+else if(venta.id_centro==cid){
+    cout<<"Venta en el centro"<<endl;
+}
+else{
+bool cent=arbolCentrosDeNapoli.BuscarId(cid);
+    if(!cent){
+        cout<<"Centro no encontrado"<<endl;
+    }
+    else{
+        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
+        venta.id_centro=cid;
+        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.InsertarNodoVenta(venta);
+        cout<<"Venta insertada"<<endl;
+    }}
+}

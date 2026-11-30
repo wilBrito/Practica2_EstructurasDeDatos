@@ -296,7 +296,17 @@ Centro ABBCentros::CentroDeId(int id_centro)
       else if(id_centro < actual->dato.id_centro) actual = actual->izquierdo;
    }
 }
-
+Centro& ABBCentros::CentroDeIdRef(int id_centro)
+{
+   actual = raiz;
+   while(!Vacio(actual)) {
+      if(id_centro == actual->dato.id_centro){
+            return actual->dato;
+      }
+      else if(id_centro > actual->dato.id_centro) actual = actual->derecho;
+      else if(id_centro < actual->dato.id_centro) actual = actual->izquierdo;
+   }
+}
 
 
 // Eliminar un elemento de un árbol ABB
@@ -368,6 +378,17 @@ void ABBCentros::CentroMax(Centro centro1,Centro &centro2,bool &primero){
     }
     else if(centro1.listaDeVentasCentro.PizzasVendidas()>centro2.listaDeVentasCentro.PizzasVendidas()){
         centro2=centro1;
-    }
+    }}
+Venta ABBCentros::buscarVenta(NodoABBCentro *nodo, bool r,string idv, Venta &venta) {
+    if (r)
+        nodo = raiz;
+    if (Vacio(nodo))
+        return venta;
+    if (venta.id_centro == -1)
+        buscarVenta(nodo->izquierdo, false, idv, venta);
+    if (venta.id_centro == -1)
+        venta = nodo->dato.listaDeVentasCentro.buscarVenta(idv);
+    if (venta.id_centro == -1)
+        buscarVenta(nodo->derecho, false, idv, venta);
+    return venta;
 }
-

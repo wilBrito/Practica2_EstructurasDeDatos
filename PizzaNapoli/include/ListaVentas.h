@@ -49,6 +49,7 @@ class ListaVentas
         void InsertarNodoVentaIzq(Venta v);
         int PizzasVendidas();
         void anyadirPizzas(int pizzas[]);
+        Venta buscarVenta(string vid);
 };
 
 #endif // LISTAVENTAS_H

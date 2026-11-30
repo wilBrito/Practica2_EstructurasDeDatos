@@ -26,6 +26,7 @@ class Napoli
         void BorrarCentro(int id);
         void InOrdenIds();
         void MostrarVentasDeCentro(int id);
+        void moverVenta(int cid,string vid);
 };
 
 #endif // NAPOLI_H

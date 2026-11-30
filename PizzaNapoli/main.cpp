@@ -5,6 +5,7 @@
 #include<Napoli.h>
 #include <cstdlib>  //las dos ultimas para srand(time(NULL)) para que sea aleatorio
 #include <ctime>
+#include <cctype>
 using namespace std;
 
 int menu(){
@@ -118,7 +119,36 @@ int main()
                 break;
             case 5:{
                 break;}
-            case 6:
+            case 6:{
+                string vid;
+                int cid=-1;
+                bool valido=false;
+                do{
+                cout<<"Inserte la venta a trasladar"<<endl;
+                cin>>vid;
+                if(vid.size()!=6){
+                    cout<<"Longitud no valida, debe ser 6"<<endl;
+                }
+                else if(vid[0]!='V'){
+                    cout<<"Primer caracter debe ser V"<<endl;
+                }
+                else if(!isdigit(vid[1])||!isdigit(vid[2])||!isdigit(vid[3])||!isdigit(vid[4])||!isdigit(vid[5])){
+                    cout<<"Debe ser V + 5 dígitos"<<endl;
+                }
+                else{
+                    valido=true;
+                }}
+                while(!valido);
+                 while(!(cid>=0&&cid<1000)){
+                cout<<"Inserte el ID del centro a transladar"<<endl;
+                cin>>cid;
+                if(cid<0||cid>999){
+                    cout<<"id no valido"<<endl;
+                }}
+                pizzeriaNapoli.moverVenta(cid,vid);
+                pizzeriaNapoli.mostrarCentros();//PRUEBA
+                }
+
                 break;
             case 7:{
                 pizzeriaNapoli.EstadisticasArbol();}

@@ -215,7 +215,20 @@ void ListaVentas::anyadirPizzas(int pizzas[]){
         aux = aux->siguiente;
     }
 }
+Venta ListaVentas::buscarVenta(string vid) {
+    pnodo actual = cabeza;
 
+    Venta venta;
+    venta.id_centro = -1;
+    venta.id_venta = "";
+
+    while (actual != NULL) {
+        if (actual->valor.id_venta == vid)
+            return actual->valor;
+        actual = actual->siguiente;
+    }
+    return venta;
+}
 
 
 
