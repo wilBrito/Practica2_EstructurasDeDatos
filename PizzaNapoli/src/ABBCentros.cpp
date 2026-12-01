@@ -379,16 +379,15 @@ void ABBCentros::CentroMax(Centro centro1,Centro &centro2,bool &primero){
     else if(centro1.listaDeVentasCentro.PizzasVendidas()>centro2.listaDeVentasCentro.PizzasVendidas()){
         centro2=centro1;
     }}
-Venta ABBCentros::buscarVenta(NodoABBCentro *nodo, bool r,string idv, Venta &venta) {
+void ABBCentros::buscarVenta(NodoABBCentro *nodo, bool r,string idv, Venta &venta) {
     if (r)
         nodo = raiz;
     if (Vacio(nodo))
-        return venta;
+        return;
     if (venta.id_centro == -1)
         buscarVenta(nodo->izquierdo, false, idv, venta);
     if (venta.id_centro == -1)
         venta = nodo->dato.listaDeVentasCentro.buscarVenta(idv);
     if (venta.id_centro == -1)
         buscarVenta(nodo->derecho, false, idv, venta);
-    return venta;
 }

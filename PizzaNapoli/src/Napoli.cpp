@@ -129,7 +129,7 @@ void Napoli::moverVenta(int cid,string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
 if(venta.id_venta==""){
     cout<<"Venta no encontrada"<<endl;
 }
@@ -152,19 +152,19 @@ void Napoli::borrarVenta(string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
 if(venta.id_venta==""){
     cout<<"Venta no encontrada"<<endl;
 }
 else{
-        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.InsertarNodoVenta(venta);
+        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
         cout<<"Venta borrada"<<endl;
     }}
 void Napoli::buscarVenta(string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
 if(venta.id_venta==""){
     cout<<"Venta no encontrada"<<endl;
 }
