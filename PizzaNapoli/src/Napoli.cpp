@@ -148,3 +148,27 @@ bool cent=arbolCentrosDeNapoli.BuscarId(cid);
         cout<<"Venta insertada"<<endl;
     }}
 }
+void Napoli::borrarVenta(string vid){
+    Venta venta;
+    venta.id_centro=-1;
+    venta.id_venta = "";
+venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+if(venta.id_venta==""){
+    cout<<"Venta no encontrada"<<endl;
+}
+else{
+        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.InsertarNodoVenta(venta);
+        cout<<"Venta borrada"<<endl;
+    }}
+void Napoli::buscarVenta(string vid){
+    Venta venta;
+    venta.id_centro=-1;
+    venta.id_venta = "";
+venta=arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+if(venta.id_venta==""){
+    cout<<"Venta no encontrada"<<endl;
+}
+else{
+        cout <<"Centro: "<<venta.id_centro<<" Id venta: "<<venta.id_venta<<" codigo pizza: "<<venta.cod_pizza<<" categoria: "<<venta.categoria<<" unidades: "<<venta.unidades<<" fecha "<<venta.fecha_venta<<endl;
+    }}
+

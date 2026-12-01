@@ -115,16 +115,57 @@ int main()
                 }
                 }
                 break;
-            case 4:
+            case 4:{
+                string vid;
+                bool valido=false;
+                do{
+                cout<<"Inserte la venta a buscar"<<endl;
+                cin>>vid;
+                if(vid.size()!=6){
+                    cout<<"Longitud no valida, debe ser 6"<<endl;
+                }
+                else if(vid[0]!='V'){
+                    cout<<"Primer caracter debe ser V"<<endl;
+                }
+                else if(!isdigit(vid[1])||!isdigit(vid[2])||!isdigit(vid[3])||!isdigit(vid[4])||!isdigit(vid[5])){
+                    cout<<"Debe ser V + 5 dígitos"<<endl;
+                }
+                else{
+                    valido=true;
+                }}
+                while(!valido);
+                pizzeriaNapoli.buscarVenta(vid);
+                }
                 break;
             case 5:{
-                break;}
+                string vid;
+                bool valido=false;
+                do{
+                cout<<"Inserte la venta a borrar"<<endl;
+                cin>>vid;
+                if(vid.size()!=6){
+                    cout<<"Longitud no valida, debe ser 6"<<endl;
+                }
+                else if(vid[0]!='V'){
+                    cout<<"Primer caracter debe ser V"<<endl;
+                }
+                else if(!isdigit(vid[1])||!isdigit(vid[2])||!isdigit(vid[3])||!isdigit(vid[4])||!isdigit(vid[5])){
+                    cout<<"Debe ser V + 5 dígitos"<<endl;
+                }
+                else{
+                    valido=true;
+                }}
+                while(!valido);
+                pizzeriaNapoli.borrarVenta(vid);
+                pizzeriaNapoli.mostrarCentros();//PRUEBA
+                }
+                break;
             case 6:{
                 string vid;
                 int cid=-1;
                 bool valido=false;
                 do{
-                cout<<"Inserte la venta a trasladar"<<endl;
+                cout<<"Inserte la venta a borrar"<<endl;
                 cin>>vid;
                 if(vid.size()!=6){
                     cout<<"Longitud no valida, debe ser 6"<<endl;
