@@ -8,41 +8,26 @@
 #include <iostream>
 #include "Napoli.h"
 using namespace std;
+
 NodoABBCentro* ABBCentros::getRaiz(){
-return raiz;}
+    return raiz;
+}
+
 //Árbol vacío
-bool ABBCentros::Vacio(NodoABBCentro *r)
-{
+bool ABBCentros::Vacio(NodoABBCentro *r){
     return r==NULL;
 }
 
 //Nodo es de tipo hoja
-bool ABBCentros::EsHoja(NodoABBCentro *r)
-{
+bool ABBCentros::EsHoja(NodoABBCentro *r){
     return !r->derecho && !r->izquierdo;
 }
 
-//Coloca el nodo actual en raíz
-void ABBCentros::Raiz()
-{
-    actual = raiz;
-}
 
-// Poda: borrar todos los nodos a partir de uno incluido
-void ABBCentros::Podar(NodoABBCentro* &nodo)
-{
-   // Algoritmo recursivo, recorrido en postorden
-   if(nodo) {
-      Podar(nodo->izquierdo); // Podar izquierdo
-      Podar(nodo->derecho);   // Podar derecho
-      delete nodo;            // Eliminar nodo
-      nodo = NULL;
-   }
-}
+
 
 // Insertar un int en el árbol ABB
-void ABBCentros::Insertar(const Centro dat)
-{
+void ABBCentros::Insertar(const Centro dat){
    NodoABBCentro *padre = NULL;
 
    actual = raiz;
@@ -70,8 +55,7 @@ void ABBCentros::Insertar(const Centro dat)
 // Recorrido de árbol en inorden, aplicamos la función func, que tiene
 // el prototipo:
 // void func(int&);
-void ABBCentros::InOrden(NodoABBCentro *nodo, bool r)
-{
+void ABBCentros::InOrden(NodoABBCentro *nodo, bool r){
   if (raiz==NULL) {cout<<"Arbol vacio"<<endl; return;}
    if(r) nodo = raiz;
     if(Vacio(nodo)) return;
@@ -79,6 +63,7 @@ void ABBCentros::InOrden(NodoABBCentro *nodo, bool r)
    imprimirNodo(nodo);
    if(nodo->derecho) InOrden(nodo->derecho, false);
 }
+
 void ABBCentros::InOrdenIds(NodoABBCentro *nodo, bool r){
   if (raiz==NULL) {cout<<"Arbol vacio"<<endl; return;}
    if(r) nodo = raiz;
@@ -87,6 +72,7 @@ void ABBCentros::InOrdenIds(NodoABBCentro *nodo, bool r){
    cout<<nodo->dato.id_centro<<"-";
    if(nodo->derecho) InOrdenIds(nodo->derecho, false);
 }
+
 void ABBCentros::VentasYPizzasCentro(NodoABBCentro *nodo, bool r,Centro &centroMax,int pizzaas[],bool &primero){
   if (raiz==NULL) {cout<<"Arbol vacio"<<endl; return;}
    if(r) nodo = raiz;
@@ -116,21 +102,11 @@ int ABBCentros::VentasYPizzasCentro(Centro centro, int pizzas[]) {
     }
     return b;
 }
-bool ABBCentros::Buscar(const Centro dat)
-{
-   actual = raiz;
 
-   // Todavía puede aparecer, ya que quedan nodos por mirar
-   while(!Vacio(actual)) {
-      if(dat.id_centro == actual->dato.id_centro) return true;
-      else if(dat.id_centro > actual->dato.id_centro) actual = actual->derecho; // Seguir
-      else if(dat.id_centro < actual->dato.id_centro) actual = actual->izquierdo;
-   }
-   return false; // No está en árbol
-}
+
+
 // Buscar un id en el árbol
-bool ABBCentros::BuscarId(int id)
-{
+bool ABBCentros::BuscarId(int id){
    actual = raiz;
    // Todavía puede aparecer, ya que quedan nodos por mirar
    while(!Vacio(actual)) {
@@ -140,64 +116,27 @@ bool ABBCentros::BuscarId(int id)
    }
    return false; // No está en árbol
 }
-// Calcular la altura del nodo que contiene el int dat
-int  ABBCentros::Altura(const Centro dat)
-{
-   int altura = 0;
-   actual = raiz;
 
-   // Todavía puede aparecer, ya que quedan nodos por mirar
-   while(!Vacio(actual)) {
-      if(dat.id_centro == actual->dato.id_centro) return altura; // int encontrado
-      else {
-         altura++; // Incrementamos la altura, seguimos buscando
-         if(dat.id_centro > actual->dato.id_centro) actual = actual->derecho;
-         else if(dat.id_centro < actual->dato.id_centro) actual = actual->izquierdo;
-      }
-   }
-   return -1; // No está en árbol
-}
 
 // Contar el número de nodos
-const int  ABBCentros::NumeroNodos()
-{
+const int  ABBCentros::NumeroNodos(){
    contador = 0;
 
-   auxContador(raiz); // FUnción auxiliar
+   auxContador(raiz);
    return contador;
 }
 
 // Función auxiliar para contar nodos. Función recursiva de recorrido en
 //   preorden, el proceso es aumentar el contador
-void  ABBCentros::auxContador(NodoABBCentro *nodo)
-{   if(nodo==NULL) return;
+void  ABBCentros::auxContador(NodoABBCentro *nodo){
+    if(nodo==NULL) return;
    contador++;  // Otro nodo
    // Continuar recorrido
    if(nodo->izquierdo) auxContador(nodo->izquierdo);
    if(nodo->derecho)   auxContador(nodo->derecho);
 }
 
-// Calcular la altura del árbol, que es la altura del nodo de mayor altura.
-const int  ABBCentros::AlturaArbol()
-{
-   altura = 0;
 
-   auxAltura(raiz, 0); // Función auxiliar
-   return altura;
-}
-
-// Función auxiliar para calcular altura. Función recursiva de recorrido en
-// postorden, el proceso es actualizar la altura sólo en nodos hojas de mayor
-// altura de la máxima actual
-void  ABBCentros::auxAltura(NodoABBCentro *nodo, int a)
-{
-   // Recorrido postorden
-   if(nodo->izquierdo) auxAltura(nodo->izquierdo, a+1);
-   if(nodo->derecho)   auxAltura(nodo->derecho, a+1);
-   // Proceso, si es un nodo hoja, y su altura es mayor que la actual del
-   // árbol, actualizamos la altura actual del árbol
-   if(EsHoja(nodo) && a > altura) altura = a;
-}
 int ABBCentros::centro_aleatorio(){
     actual=raiz;
     while(!Vacio(actual)){
@@ -225,6 +164,7 @@ int ABBCentros::centro_aleatorio(){
         }
     }
 }
+
 void ABBCentros::insertar_venta(Venta v){
     actual=raiz;
     bool encontrado=false;
@@ -245,44 +185,18 @@ void ABBCentros::insertar_venta(Venta v){
     }
     if(!encontrado){
         cout<<"Centro no encontrado"<<endl;
-    }}
+    }
+}
 
 void ABBCentros::imprimirNodo(NodoABBCentro *nodo){
 cout<<"ID: "<<left<<setw(10)<<nodo->dato.id_centro<<setw(10)<<"Localidad: "<<setw(20)<<nodo->dato.localidad<<setw(10)<<"num ventas: "<<setw(5)<<nodo->dato.listaDeVentasCentro.LonguitudListaVentas()<<endl;}
 
 // Función de prueba para recorridos del árbol
-void Mostrar(int &d)
-{
+void Mostrar(int &d){
    cout << d << ",";
 }
-void ABBCentros::InsertarVentaEnCentro(Venta v)
-{
-
-    //Creamos Nodo auxiliar apuntando a la raiz
-    NodoABBCentro *aux = raiz;
 
 
-    //Vamos a recorrer el arbol binario, sabiendo que lo hemos creado con id_centro distinto con valor numerico, ordenado
-    while(aux != nullptr){
-        //Distinguimos caso que hemos encontrado el id
-        if(aux->dato.id_centro == v.id_centro){
-            //Insertamos valor en la lista del centro correspondiente
-            aux->dato.listaDeVentasCentro.InsertarNodoVenta(v);
-        }
-
-        //Como esta ordenado vemos es mayor el nodo del arbol, es decir el id_centro del arbol que de la venta
-        else if(aux->dato.id_centro > v.id_centro){
-            //Vamos por la izq
-            aux = aux->izquierdo;
-        }
-
-        //Es mayor
-        else{
-           //Vamos por la derecha
-           aux = aux->derecho;
-        }
-    }
-}
 
 // Devolvemos centro buscado por id, previamente buscado!!!!
 Centro ABBCentros::CentroDeId(int id_centro)
@@ -296,8 +210,8 @@ Centro ABBCentros::CentroDeId(int id_centro)
       else if(id_centro < actual->dato.id_centro) actual = actual->izquierdo;
    }
 }
-Centro& ABBCentros::CentroDeIdRef(int id_centro)
-{
+
+Centro& ABBCentros::CentroDeIdRef(int id_centro){
    actual = raiz;
    while(!Vacio(actual)) {
       if(id_centro == actual->dato.id_centro){
@@ -310,8 +224,7 @@ Centro& ABBCentros::CentroDeIdRef(int id_centro)
 
 
 // Eliminar un elemento de un árbol ABB
-void ABBCentros::Borrar(int idCentro)
-{
+void ABBCentros::Borrar(int idCentro){
    NodoABBCentro *padre = NULL;
    NodoABBCentro *nodo;
    Centro aux;
@@ -371,6 +284,7 @@ void ABBCentros::Borrar(int idCentro)
 
    cout<<"No exite ese centro"<<endl;
 }
+
 void ABBCentros::CentroMax(Centro centro1,Centro &centro2,bool &primero){
     if(primero){
         centro2=centro1;
@@ -379,6 +293,7 @@ void ABBCentros::CentroMax(Centro centro1,Centro &centro2,bool &primero){
     else if(centro1.listaDeVentasCentro.PizzasVendidas()>centro2.listaDeVentasCentro.PizzasVendidas()){
         centro2=centro1;
     }}
+
 void ABBCentros::buscarVenta(NodoABBCentro *nodo, bool r,string idv, Venta &venta) {
     if (r)
         nodo = raiz;

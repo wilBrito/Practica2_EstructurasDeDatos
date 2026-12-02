@@ -35,8 +35,7 @@ class ABBCentros
         void Insertar(const Centro c);
         // Borrar un elemento del árbol:
         void Borrar(int idCentro);
-        // Función de búsqueda:
-        bool Buscar(const Centro c);
+
         // Busca un id
         bool BuscarId(int id);
         // Comprobar si el árbol está vacío:
@@ -45,11 +44,8 @@ class ABBCentros
         bool EsHoja(NodoABBCentro *r);
         // Contar número de nodos:
         const int NumeroNodos();
-        const int AlturaArbol();
-        // Calcular altura de un int:
-        int Altura(const Centro c);
-        // Moverse al nodo raiz:
-        void Raiz();
+
+
         // Aplicar una función a cada elemento del árbol:
         void InOrden(NodoABBCentro *nodo=NULL, bool r=true);
         void InOrdenIds(NodoABBCentro *nodo=NULL, bool r=true);
@@ -61,17 +57,13 @@ class ABBCentros
         void insertar_venta(Venta v);
         void CentroMax(Centro centro1,Centro &centro2,bool &primero);
 
-        //Insertamos ventas en los centros del arbol
-        void InsertarVentaEnCentro(Venta v);
+
         Centro CentroDeId(int id_centro);
         Centro& CentroDeIdRef(int id_centro);
         void buscarVenta(NodoABBCentro *nodo, bool r, string vid,Venta &venta);
         NodoABBCentro* getRaiz();
     private:
-        // Funciones auxiliares
-        void Podar(NodoABBCentro* &);
         void auxContador(NodoABBCentro*);
-        void auxAltura(NodoABBCentro*, int);
         void imprimirNodo(NodoABBCentro*);
 };
 #endif // ABBCENTROS_H

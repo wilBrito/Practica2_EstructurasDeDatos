@@ -40,6 +40,8 @@ int main()
 {
     Napoli pizzeriaNapoli;
     srand(time(NULL));
+
+
     cout<<"Pizzeria Napoli"<<endl;
     cout<<"Generando 10 centos..."<<endl;
     pizzeriaNapoli.generarNcentros();
@@ -51,6 +53,7 @@ int main()
     cout<<"Ventas generandas correctamente"<<endl;
     cout<<"Centros tras la insercion de ventas:"<<endl;
     pizzeriaNapoli.mostrarCentros();
+
     int n;
     do{
         n = menu();
@@ -96,10 +99,10 @@ int main()
                 cin>>id;
                 if(id<0||id>999) cout<<"id no valido"<<endl;
                 else{
-                pizzeriaNapoli.BorrarCentro(id);
-                pizzeriaNapoli.mostrarCentros();//PRUEBA
+                    pizzeriaNapoli.BorrarCentro(id);
+                    pizzeriaNapoli.mostrarCentros();//PRUEBA
                 }
-                }
+            }
                 break;
             case 3:{
                 int id = 1000;
@@ -109,6 +112,7 @@ int main()
                 cout<<"Inserte el ID del centro a borrar"<<endl;
                 cin>>id;
                 if(id<0||id>999) cout<<"id no valido"<<endl;
+                //HAY QUE CAMBIARLO
                 else if(!pizzeriaNapoli.VerificadorDeCentro(id)) cout<<"Centro no encontrado"<<endl;
                 else{
                 pizzeriaNapoli.MostrarVentasDeCentro(id);

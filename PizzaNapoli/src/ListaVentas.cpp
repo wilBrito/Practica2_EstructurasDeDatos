@@ -6,14 +6,12 @@
 using namespace std;
 
 //LISTA VACIA
-ListaVentas::ListaVentas()
-{
+ListaVentas::ListaVentas(){
     cabeza = actual = final= NULL;
 }
 
 //lONGITUD LISTA
-int ListaVentas::LonguitudListaVentas()
-{
+int ListaVentas::LonguitudListaVentas(){
     int cont=0;
     pnodo aux = cabeza;
     while(aux != NULL){
@@ -38,7 +36,6 @@ void ListaVentas::InsertarNodoVenta(Venta v) {
         final=aux;
     }
 }
-
 
 //BORRAR NODOVENTA BUSCADO POR MEDIO DEL ID_VENTA
 void ListaVentas::BorrarNodoVenta(Venta v) {
@@ -68,98 +65,18 @@ void ListaVentas::BorrarNodoVenta(Venta v) {
     }
 }
 
-
 bool ListaVentas::ListaVentasVacia(){
     return cabeza == NULL;
 }
 
 
-//PONE EL PUNTERO DONDE ESTE O SI ESTA ELIMINADO, LO INICIALIZA CON VALOR CABEZA
-void ListaVentas::EsCabeza()
-{
-    actual = cabeza;
-}
-
-//PONE EL PUNTERO ACTUAL EN EL FINAL
-void ListaVentas::EsFinal()
-{
-    EsCabeza();
-    if(!ListaVentasVacia())
-        while(actual->siguiente)
-            EsSiguiente();
-}
-
-void ListaVentas::EsSiguiente()
-{
-    if(actual){
-        actual = actual->siguiente;
-    }
-}
-
-//?????????
-bool ListaVentas::EsActual()
-{
-    return actual != NULL;
-}
 
 
-Venta ListaVentas::ValorActual()
-{
-    return actual->valor;
-}
 
 
-void ListaVentas::RecorrerListaVentas()
-{
-    pnodo aux;
-    aux = cabeza;
-
-    while(aux)
-    {
-        cout << aux->valor.id_venta << "-> ";
-        aux = aux->siguiente;
-    }
-    cout << endl;
-}
 
 
-void ListaVentas::InsertarNodoVentaIntermedio(Venta v, int p)
-{
-    //Me aseguro que exista el nodo
-    if(LonguitudListaVentas() < p || p < 1 ){
-        cout<<"Error, No existe posi del nodo";
-    }
-    else{
 
-        if(p==1){
-            InsertarNodoVentaIzq(v);
-        }
-        else{
-            pnodo aux = new NodoVenta(v, NULL);
-            EsCabeza();//Actualizo actual a cabeza
-
-
-            //p-1 para que se me quede en un nodo antes
-            while (p-1 > 1){
-                EsSiguiente();//Va avanzado el actual
-                p--;
-            }
-            //Cuando llega al nodo indicado sale del bucle
-            aux->siguiente = actual->siguiente;
-            actual->siguiente = aux;
-
-            EsCabeza();
-        }
-    }
-}
-
-void ListaVentas::InsertarNodoVentaIzq(Venta v)
-{
-    pnodo aux = new NodoVenta(v, NULL);
-    aux->siguiente = cabeza;
-    cabeza = aux;
-
-}
 void ListaVentas::MostrarVentas(){
     pnodo aux;
     aux = cabeza;
@@ -170,8 +87,11 @@ void ListaVentas::MostrarVentas(){
         aux = aux->siguiente;
     }
 }
+
 Venta ListaVentas::Cabeza(){
-return cabeza->valor;}
+    return cabeza->valor;
+}
+
 int ListaVentas::PizzasVendidas(){
     pnodo aux;
     aux = cabeza;
@@ -183,6 +103,7 @@ int ListaVentas::PizzasVendidas(){
     }
     return pizzas;
 }
+
 void ListaVentas::anyadirPizzas(int pizzas[]){
     pnodo aux;
     aux = cabeza;
@@ -215,6 +136,7 @@ void ListaVentas::anyadirPizzas(int pizzas[]){
         aux = aux->siguiente;
     }
 }
+
 Venta ListaVentas::buscarVenta(string vid) {
     pnodo actual = cabeza;
 

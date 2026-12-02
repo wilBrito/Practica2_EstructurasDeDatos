@@ -10,22 +10,25 @@
 #include<Venta.h>
 using namespace std;
 
-Napoli::Napoli()
-{
+Napoli::Napoli(){
     cont_ventas=0;
 }
+
 string Napoli::Devolpizza(int pos){
-if(pos<8){
-    return pizzas[pos][0];
+    if(pos<8){
+        return pizzas[pos][0];
+    }
 }
-}
+
 void Napoli::generarNcentros(){
-while(arbolCentrosDeNapoli.NumeroNodos()<10){
-    int id=rand()%1000;
-    string localidad=localidades[arbolCentrosDeNapoli.NumeroNodos()];
+    while(arbolCentrosDeNapoli.NumeroNodos()<10){
+        int id=rand()%1000;
+        string localidad=localidades[arbolCentrosDeNapoli.NumeroNodos()];
         Centro centroNapoli={id,localidad,ListaVentas()};
         arbolCentrosDeNapoli.Insertar(centroNapoli);
-}}
+    }
+}
+
 void Napoli::generarNventas(){
     int i=0;
     ListaVentas creadas;
@@ -83,10 +86,14 @@ void Napoli::generarNventas(){
             creadas.BorrarNodoVenta(act);
         }
 }
+
 void Napoli::mostrarCentros(){
-arbolCentrosDeNapoli.InOrden(arbolCentrosDeNapoli.getRaiz(),true);}
+    arbolCentrosDeNapoli.InOrden(arbolCentrosDeNapoli.getRaiz(),true);
+}
+
 void Napoli::InsertarCentro(Centro cent){
-arbolCentrosDeNapoli.Insertar(cent);}
+    arbolCentrosDeNapoli.Insertar(cent);
+}
 
 
 //Para BORRAR CENTRO
@@ -115,60 +122,67 @@ void Napoli::MostrarVentasDeCentro(int id){
         centroBuscado.listaDeVentasCentro.MostrarVentas();
     }
 }
+
 void Napoli::InOrdenIds(){
         arbolCentrosDeNapoli.InOrdenIds();
 }
+
 void Napoli::EstadisticasArbol(){
-Centro centro;
-int pizz[8] = {0};
-int pos=arbolCentrosDeNapoli.VentasYPizzasCentro(centro, pizz);
-cout<<"Pizza mas vendida: "<<Devolpizza(pos)<<endl;
+    Centro centro;
+    int pizz[8] = {0};
+    int pos=arbolCentrosDeNapoli.VentasYPizzasCentro(centro, pizz);
+    cout<<"Pizza mas vendida: "<<Devolpizza(pos)<<endl;
 
 }
+
 void Napoli::moverVenta(int cid,string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
-if(venta.id_venta==""){
-    cout<<"Venta no encontrada"<<endl;
-}
-else if(venta.id_centro==cid){
-    cout<<"Venta en el centro"<<endl;
-}
-else{
-bool cent=arbolCentrosDeNapoli.BuscarId(cid);
-    if(!cent){
-        cout<<"Centro no encontrado"<<endl;
+    arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+    if(venta.id_venta==""){
+        cout<<"Venta no encontrada"<<endl;
+    }
+    else if(venta.id_centro==cid){
+        cout<<"Venta en el centro"<<endl;
     }
     else{
-        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
-        venta.id_centro=cid;
-        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.InsertarNodoVenta(venta);
-        cout<<"Venta insertada"<<endl;
-    }}
+    bool cent=arbolCentrosDeNapoli.BuscarId(cid);
+        if(!cent){
+            cout<<"Centro no encontrado"<<endl;
+        }
+        else{
+            arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
+            venta.id_centro=cid;
+            arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.InsertarNodoVenta(venta);
+            cout<<"Venta insertada"<<endl;
+        }}
 }
+
 void Napoli::borrarVenta(string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
-if(venta.id_venta==""){
-    cout<<"Venta no encontrada"<<endl;
+    arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+    if(venta.id_venta==""){
+        cout<<"Venta no encontrada"<<endl;
+    }
+    else{
+            arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
+            cout<<"Venta borrada"<<endl;
+        }
 }
-else{
-        arbolCentrosDeNapoli.CentroDeIdRef(venta.id_centro).listaDeVentasCentro.BorrarNodoVenta(venta);
-        cout<<"Venta borrada"<<endl;
-    }}
+
 void Napoli::buscarVenta(string vid){
     Venta venta;
     venta.id_centro=-1;
     venta.id_venta = "";
-arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
-if(venta.id_venta==""){
-    cout<<"Venta no encontrada"<<endl;
+    arbolCentrosDeNapoli.buscarVenta(arbolCentrosDeNapoli.getRaiz(),true,vid,venta);
+    if(venta.id_venta==""){
+        cout<<"Venta no encontrada"<<endl;
+    }
+    else{
+            cout <<"Centro: "<<venta.id_centro<<" Id venta: "<<venta.id_venta<<" codigo pizza: "<<venta.cod_pizza<<" categoria: "<<venta.categoria<<" unidades: "<<venta.unidades<<" fecha "<<venta.fecha_venta<<endl;
+        }
 }
-else{
-        cout <<"Centro: "<<venta.id_centro<<" Id venta: "<<venta.id_venta<<" codigo pizza: "<<venta.cod_pizza<<" categoria: "<<venta.categoria<<" unidades: "<<venta.unidades<<" fecha "<<venta.fecha_venta<<endl;
-    }}
 

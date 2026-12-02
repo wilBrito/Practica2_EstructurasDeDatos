@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1795445030 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\main.cpp
+1796168283 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\main.cpp
 	<iostream>
 	"ABBCentros.h"
 	"Napoli.h"
@@ -7,29 +7,30 @@
 	<Napoli.h>
 	<cstdlib>
 	<ctime>
+	<cctype>
 
-1795444486 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\napoli.h
+1796169396 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\napoli.h
 	<ABBCentros.h>
 	<string>
 	<iostream>
 
-1795437217 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\abbcentros.h
+1796170040 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\abbcentros.h
 	<Centro.h>
 	<iostream>
 
-1795125916 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\centro.h
+1795699363 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\centro.h
 	<ListaVentas.h>
 	<string>
 	<iostream>
 
-1795433769 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\listaventas.h
+1796170309 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\listaventas.h
 	<Venta.h>
 	<iostream>
 
-1795433769 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\venta.h
+1795699363 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\venta.h
 	<string>
 
-1795437157 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\abbcentros.cpp
+1796170032 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\abbcentros.cpp
 	"ABBCentros.h"
 	"Venta.h"
 	<Centro.h>
@@ -37,15 +38,17 @@
 	<ctime>
 	<stdlib.h>
 	<iomanip>
+	<iostream>
+	"Napoli.h"
 
-1795433769 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\listaventas.cpp
+1796167557 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\listaventas.cpp
 	"ListaVentas.h"
 	"Venta.h"
 	<stdlib.h>
 	<iostream>
 	<iomanip>
 
-1795445508 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\napoli.cpp
+1796169505 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\napoli.cpp
 	"Napoli.h"
 	"ABBCentros.h"
 	"Venta.h"
