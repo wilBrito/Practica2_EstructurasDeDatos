@@ -95,32 +95,28 @@ void Napoli::InsertarCentro(Centro cent){
     arbolCentrosDeNapoli.Insertar(cent);
 }
 
-
-//Para BORRAR CENTRO
-bool Napoli::VerificadorDeCentro(int id){
-    bool a=arbolCentrosDeNapoli.BuscarId(id);
-    return a;
-}
-
 void Napoli::BorrarCentro(int id){
     arbolCentrosDeNapoli.Borrar(id);
 
 }
 
-
-
-//PARA MOSTRAR VENTAS POR CENTRO
 void Napoli::MostrarVentasDeCentro(int id){
-
     Centro centroBuscado = arbolCentrosDeNapoli.CentroDeId(id);
 
-    if(centroBuscado.listaDeVentasCentro.LonguitudListaVentas() == 0){
-        cout<<"Es una lista vacia"<<endl;
+    if(centroBuscado.id_centro == -1){
+        cout<<"Centro no encontrado"<<endl;
     }
     else{
-        cout<<"CENTRO "<<centroBuscado.id_centro<<" - "<<centroBuscado.localidad<<endl;
-        centroBuscado.listaDeVentasCentro.MostrarVentas();
+        if(centroBuscado.listaDeVentasCentro.LonguitudListaVentas() == 0){
+        cout<<"Es una lista vacia"<<endl;
+        }
+        else{
+            cout<<"CENTRO "<<centroBuscado.id_centro<<" - "<<centroBuscado.localidad<<endl;
+            centroBuscado.listaDeVentasCentro.MostrarVentas();
+        }
     }
+
+
 }
 
 void Napoli::InOrdenIds(){

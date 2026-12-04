@@ -109,11 +109,9 @@ int main()
                 cout<<"Centros en el arbol: ";
                 pizzeriaNapoli.InOrdenIds();
                 cout<<endl;
-                cout<<"Inserte el ID del centro a borrar"<<endl;
+                cout<<"Inserte el ID del centro para ver ventas"<<endl;
                 cin>>id;
                 if(id<0||id>999) cout<<"id no valido"<<endl;
-                //HAY QUE CAMBIARLO
-                else if(!pizzeriaNapoli.VerificadorDeCentro(id)) cout<<"Centro no encontrado"<<endl;
                 else{
                 pizzeriaNapoli.MostrarVentasDeCentro(id);
                 }

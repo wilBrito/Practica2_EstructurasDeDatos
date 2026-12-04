@@ -22,7 +22,6 @@ class Napoli
         void InsertarCentro(Centro);
         void EstadisticasArbol();
 
-        bool VerificadorDeCentro(int id);
         void BorrarCentro(int id);
         void InOrdenIds();
         void MostrarVentasDeCentro(int id);

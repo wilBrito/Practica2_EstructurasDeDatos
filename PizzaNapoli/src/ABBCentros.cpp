@@ -196,11 +196,7 @@ void Mostrar(int &d){
    cout << d << ",";
 }
 
-
-
-// Devolvemos centro buscado por id, previamente buscado!!!!
-Centro ABBCentros::CentroDeId(int id_centro)
-{
+Centro ABBCentros::CentroDeId(int id_centro){
    actual = raiz;
    while(!Vacio(actual)) {
       if(id_centro == actual->dato.id_centro){
@@ -209,6 +205,11 @@ Centro ABBCentros::CentroDeId(int id_centro)
       else if(id_centro > actual->dato.id_centro) actual = actual->derecho;
       else if(id_centro < actual->dato.id_centro) actual = actual->izquierdo;
    }
+
+   //Cuando no encuentra un centro
+   Centro noEncontrado;
+   noEncontrado.id_centro = -1; //Valor distinto a los centros para identificarlo
+   return noEncontrado;
 }
 
 Centro& ABBCentros::CentroDeIdRef(int id_centro){
