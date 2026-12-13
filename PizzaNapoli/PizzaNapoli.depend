@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1796168283 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\main.cpp
+1797152691 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\main.cpp
 	<iostream>
 	"ABBCentros.h"
 	"Napoli.h"
@@ -9,7 +9,7 @@
 	<ctime>
 	<cctype>
 
-1796169396 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\napoli.h
+1796425662 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\napoli.h
 	<ABBCentros.h>
 	<string>
 	<iostream>
@@ -23,14 +23,14 @@
 	<string>
 	<iostream>
 
-1796170309 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\listaventas.h
+1796170346 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\listaventas.h
 	<Venta.h>
 	<iostream>
 
 1795699363 c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\include\venta.h
 	<string>
 
-1796170032 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\abbcentros.cpp
+1796426321 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\abbcentros.cpp
 	"ABBCentros.h"
 	"Venta.h"
 	<Centro.h>
@@ -41,14 +41,14 @@
 	<iostream>
 	"Napoli.h"
 
-1796167557 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\listaventas.cpp
+1796170337 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\listaventas.cpp
 	"ListaVentas.h"
 	"Venta.h"
 	<stdlib.h>
 	<iostream>
 	<iomanip>
 
-1796169505 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\napoli.cpp
+1796426292 source:c:\users\wilbr\desktop\estructuradedatos\practica2\practica2_estructurasdedatos\pizzanapoli\src\napoli.cpp
 	"Napoli.h"
 	"ABBCentros.h"
 	"Venta.h"

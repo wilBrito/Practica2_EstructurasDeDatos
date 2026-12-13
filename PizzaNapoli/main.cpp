@@ -167,7 +167,7 @@ int main()
                 int cid=-1;
                 bool valido=false;
                 do{
-                cout<<"Inserte la venta a borrar"<<endl;
+                cout<<"Inserte la venta a trasladar"<<endl;
                 cin>>vid;
                 if(vid.size()!=6){
                     cout<<"Longitud no valida, debe ser 6"<<endl;
